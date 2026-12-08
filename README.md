@@ -1,19 +1,20 @@
 # Gaussian Naive Bayes
 
-A probabilistic approach to customer purchase classification using age and estimated salary. Gaussian Naive Bayes estimates the class probabilities from the distribution of each feature within the purchase and non-purchase groups.
+Gaussian Naive Bayes estimates the probability of a customer making a purchase from the distribution of age and estimated salary within each class. It assumes Gaussian feature distributions and conditional independence given the class.
 
 ## Data and evaluation
 
-The `Social_Network_Ads.csv` dataset contains 400 observations, split into 300 training and 100 test records. The target is `Purchased` (0 or 1).
+The included `Social_Network_Ads.csv` contains 400 records. Age and estimated salary are the inputs; `Purchased` is the binary target.
 
-The script reports accuracy, error rate, class-0 precision and recall, and ten-fold cross-validation accuracy. Training and test decision regions are plotted with Matplotlib.
+The data is split into 300 training and 100 test observations using a stratified split. Feature scaling is fitted within the model pipeline, including independently in each cross-validation fold. Ten-fold stratified cross-validation uses only the training set. The held-out test set is used to report accuracy, error rate, purchase-class precision and recall, and the confusion matrix.
 
 ## Usage
 
 ```bash
-python -m pip install numpy pandas matplotlib scikit-learn
-cd "naive bayes"
-python "Naive Bayes.py"
+python -m pip install -r requirements.txt
+python "naive bayes/Naive Bayes.py"
 ```
 
-*June 2022 | Machine learning fundamentals. The historical code standardises features before the split, so its evaluation is exploratory rather than an independent performance estimate.*
+The scripts print evaluation metrics and display training and test decision regions in the original feature units.
+
+Run `python -m unittest -v` to check the evaluation and plots.
