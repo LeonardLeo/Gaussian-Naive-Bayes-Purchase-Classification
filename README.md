@@ -1,20 +1,14 @@
-# Gaussian Naive Bayes for Purchase Classification
+# Gaussian Naive Bayes
 
-During my early machine learning studies in June 2022, I used Gaussian Naive Bayes to explore probabilistic classification on a small customer purchase dataset.
+A probabilistic approach to customer purchase classification using age and estimated salary. Gaussian Naive Bayes estimates the class probabilities from the distribution of each feature within the purchase and non-purchase groups.
 
-## Dataset
+## Data and evaluation
 
-The included `Social_Network_Ads.csv` contains 400 observations. The model uses two inputs, `Age` and `EstimatedSalary`, to predict the binary `Purchased` field (0 = no, 1 = yes). User ID and gender are not used as model features.
+The `Social_Network_Ads.csv` dataset contains 400 observations, split into 300 training and 100 test records. The target is `Purchased` (0 or 1).
 
-## Implementation
+The script reports accuracy, error rate, class-0 precision and recall, and ten-fold cross-validation accuracy. Training and test decision regions are plotted with Matplotlib.
 
-The script fits `GaussianNB` to standardised age and estimated salary. The classifier assumes Gaussian feature distributions within each class and conditional independence between the features given the class.
-
-The original workflow includes a 75/25 training and test split, a confusion matrix, accuracy and error rate calculations, ten-fold cross-validation on the training subset, and visualisation of the decision regions.
-
-## Run the original exercise
-
-Install the dependencies, then run the script from the directory containing the CSV:
+## Usage
 
 ```bash
 python -m pip install numpy pandas matplotlib scikit-learn
@@ -22,10 +16,4 @@ cd "naive bayes"
 python "Naive Bayes.py"
 ```
 
-The scripts print evaluation results and open Matplotlib figures.
-
-## Learning notes
-
-The original 2022 implementation is retained as a record of my early work. It fits the scaler before splitting the data, which allows information from the test set into preprocessing. The printed recall and precision refer to class 0, rather than the purchase class (1). For a stricter evaluation, scaling should be fitted within each training fold and the class used for each metric should be explicit.
-
-The dataset is used as a small educational example; its original provenance and licence have not been verified.
+*June 2022 | Machine learning fundamentals. The historical code standardises features before the split, so its evaluation is exploratory rather than an independent performance estimate.*
